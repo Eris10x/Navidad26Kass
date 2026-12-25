@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Mikassita hermosa · Feliz Navidad ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="gl-canvas" aria-label="Escena navideña 3D Micro-ASCII interactiva"></canvas>
+
+  <!-- Hidden video element for reliable MP4 audio playback across desktop & mobile -->
+  <video
+    id="bg-music"
+    src="christmas%20three%20v.mp4"
+    preload="auto"
+    playsinline
+    webkit-playsinline
+    aria-hidden="true"
+  ></video>
+
+  <!-- Festive pink Christmas intro card -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-snow" aria-hidden="true">
+      <span class="flake f1">❄</span>
+      <span class="flake f2">✦</span>
+      <span class="flake f3">❄</span>
+      <span class="flake f4">✧</span>
+      <span class="flake f5">❄</span>
+      <span class="flake f6">✦</span>
+      <span class="flake f7">❄</span>
+      <span class="flake f8">✧</span>
+    </div>
+
+    <div class="intro-card">
+      <!-- Hanging pink Christmas ornaments & pine boughs SVG -->
+      <svg class="card-garland" viewBox="0 0 420 90" fill="none" aria-hidden="true">
+        <!-- Frosted pine branches left & right -->
+        <path d="M10 14 Q95 36 210 10 Q325 36 410 14" stroke="#47a86a" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+        <path d="M18 18 Q80 40 160 22" stroke="#f6c7dc" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.65" />
+        <path d="M402 18 Q340 40 260 22" stroke="#f6c7dc" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.65" />
+        <!-- Hanging cords -->
+        <line x1="78" y1="22" x2="78" y2="54" stroke="#f9d8a7" stroke-width="1.4" />
+        <line x1="138" y1="21" x2="138" y2="40" stroke="#f9d8a7" stroke-width="1.2" />
+        <line x1="282" y1="21" x2="282" y2="42" stroke="#f9d8a7" stroke-width="1.2" />
+        <line x1="342" y1="22" x2="342" y2="58" stroke="#f9d8a7" stroke-width="1.4" />
+        <!-- Left big pink bauble -->
+        <g class="bauble b1">
+          <rect x="73" y="51" width="10" height="5" rx="1.5" fill="#f7d388" />
+          <circle cx="78" cy="68" r="14" fill="url(#pinkBall1)" />
+          <circle cx="73" cy="63" r="3.5" fill="#ffffff" opacity="0.5" />
+        </g>
+        <!-- Left small pearl bauble -->
+        <g class="bauble b2">
+          <rect x="134" y="37" width="8" height="4" rx="1" fill="#f7d388" />
+          <circle cx="138" cy="50" r="10" fill="url(#pearlBall)" />
+          <circle cx="135" cy="46" r="2.5" fill="#ffffff" opacity="0.6" />
+        </g>
+        <!-- Right small rose bauble -->
+        <g class="bauble b3">
+          <rect x="278" y="39" width="8" height="4" rx="1" fill="#f7d388" />
+          <circle cx="282" cy="52" r="10" fill="url(#pinkBall2)" />
+          <circle cx="279" cy="48" r="2.5" fill="#ffffff" opacity="0.55" />
+        </g>
+        <!-- Right big pink bauble -->
+        <g class="bauble b4">
+          <rect x="337" y="55" width="10" height="5" rx="1.5" fill="#f7d388" />
+          <circle cx="342" cy="72" r="13.5" fill="url(#pinkBall1)" />
+          <circle cx="337" cy="67" r="3.2" fill="#ffffff" opacity="0.5" />
+        </g>
+        <!-- Center gold-pink star -->
+        <path d="M210 14 L214 25 L226 25 L216 32 L220 43 L210 36 L200 43 L204 32 L194 25 L206 25 Z" fill="#ffd9ec" stroke="#ff6ba9" stroke-width="1.2" />
+        <defs>
+          <radialGradient id="pinkBall1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffc1de" />
+            <stop offset="60%" stop-color="#ff5d9e" />
+            <stop offset="100%" stop-color="#9e1e5a" />
+          </radialGradient>
+          <radialGradient id="pinkBall2" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffe1ef" />
+            <stop offset="65%" stop-color="#ff85bc" />
+            <stop offset="100%" stop-color="#b83b75" />
+          </radialGradient>
+          <radialGradient id="pearlBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#ffd9eb" />
+            <stop offset="100%" stop-color="#d493b2" />
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div class="intro-badge">❄ Feliz Navidad ❄</div>
+      <h1 class="intro-title">Esto es para<br /><span>Mikassita hermosa</span></h1>
+      <p class="intro-subtitle">Sube el volumen, prepárate para la magia de esta noche<br />y descubre el detalle que hice para ti</p>
+
+      <button id="start-btn" class="start-btn" type="button">
+        <span aria-hidden="true">✨</span>
+        <span>Descubre la sorpresa</span>
+        <span class="btn-heart" aria-hidden="true">♥</span>
+      </button>
+
+      <div class="intro-footer-deco" aria-hidden="true">🌲 ✦ 🎀 ✦ 🌲</div>
+    </div>
+  </div>
+
+  <!-- Dedication message during kiss & heart climax -->
+  <div id="dedication-wrap" class="dedication-wrap" aria-live="polite">
+    <p id="dedication-text" class="dedication-text"></p>
+  </div>
+
+  <!-- Subtle act label / interactive hint -->
+  <div id="hint-pill" class="hint-pill">
+    Arrastra para girar · Rueda o pellizca para zoom
+  </div>
+
+  <!-- Floating controls -->
+  <div id="controls" class="controls" aria-label="Controles">
+    <button id="table-btn" class="ctrl-btn" type="button" title="Ir a la mesa navideña">
+      🔮 Esfera
+    </button>
+    <button id="skip-kiss-btn" class="ctrl-btn" type="button" title="Ir al beso">
+      ♥ Ver beso
+    </button>
+    <button id="density-btn" class="ctrl-btn" type="button" title="Cambiar nitidez ASCII">
+      ✦ Ultra HD
+    </button>
+    <button id="replay-btn" class="ctrl-btn" type="button" title="Repetir recorrido">
+      ↻ Repetir
+    </button>
+    <button id="mute-btn" class="ctrl-btn" type="button" title="Silenciar o activar música">
+      ♪ Música
+    </button>
+  </div>
+
+  <script defer src="js/math3d.js"></script>
+  <script defer src="js/asciiRenderer.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
